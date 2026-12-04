@@ -1,207 +1,102 @@
-import { ReactLenis } from "lenis/react";
-import { useTransform, motion, useScroll } from "framer-motion";
-import { useRef, useEffect } from "react";
-import PropTypes from "prop-types";
-
-import kalyanImg from "../../assets/images/kalyan.jpg";
-import amazeImg from "../../assets/images/amaze-erp.png";
-import caminoImg from "../../assets/images/camino.png";
-
 const projects = [
   {
-    title: "Kalyan CLAP - Social Recognition Platform",
-    description:
-      "A social recognition platform for Kalyan Matrimony featuring real-time notifications and live updates using WebSockets. Built with React.js, Laravel, and PostgreSQL, it includes a comprehensive admin panel for user management and role-based access control (RBAC). Key features include interactive feeds, state management with Redux, secure authentication via Passport, and Spatie permissions for granular control.",
-    link: kalyanImg,
-    color: "#5196fd",
+    title: "Amaze",
+    subtitle: "Fleet Management ERP & Mobile Applications",
+    overview:
+      "A connected fleet operations suite for drivers, suppliers, and office teams—linking field activity with the booking, purchasing, and billing workflows behind it.",
+    stack: ["Laravel", "Filament", "React", "PostgreSQL", "Redis"],
+    highlights: [
+      "Connected Bunk, Supplier, and Driver apps to APIs for sign-in, bunk scanning, bookings, trip updates, supplier statements, document access, and push notifications.",
+      "Extended the ERP across purchases, tariffs, contracts, master data, billing, and invoice calculations, with React interfaces for supervisors and business reports.",
+      "Automated booking and trip communications with queued email and SMS, and generated invoices and operational documents as PDFs.",
+      "Integrated Google Maps, Parivahan, e-Invoicing, Razorpay, and Tally. For AmazeGo, delivered API and notification work alongside payment integration and ERP-side payment calculations.",
+    ],
   },
   {
-    title: "Amaze ERP - Travel Management System",
-    description:
-      "A comprehensive ERP solution where I integrated E-Invoice APIs and various 3rd party services for seamless transactions. Developed robust APIs for the customer portal and mobile apps, implemented Cron jobs for automated maintenance, and N8N workflows for messaging. Features include trip tracking, Google Maps integration, and automated billing systems.",
-    link: amazeImg,
-    color: "#8f89ff",
+    title: "Kalyan CLAP",
+    subtitle: "Employee Appreciation Platform",
+    overview:
+      "An employee recognition product that brings appreciation posts and notifications together with the administration tools needed to manage users and conversations.",
+    stack: ["React", "Laravel", "Filament", "PostgreSQL"],
+    highlights: [
+      "Built the React experience for forms, recognition posts, and notification views, wiring the interface to APIs with Redux and Tailwind CSS.",
+      "Developed Laravel endpoints and Filament admin tools for users, posts, and comments, with role-based access to administrative actions.",
+      "Added real-time notification updates through Pusher and Laravel Reverb, keeping activity visible as it happens.",
+    ],
   },
   {
-    title: "Camino - Internal Management System",
-    description:
-      "An internal management system built with Laravel, Filament, and Livewire for employee timesheet logging, support ticket management, and leave requests. Features include timesheet export with filtering, email functionality, analytics dashboards using Superset, and real-time chat with Laravel Reverb WebSocket.",
-    link: caminoImg,
-    color: "#ff6b6b",
+    title: "Camino",
+    subtitle: "Internal Management Platform",
+    overview:
+      "An internal workspace for coordinating employee time, leave, and team communication in one place.",
+    stack: ["Laravel", "Filament", "Livewire", "Superset"],
+    highlights: [
+      "Created timesheet and leave-request flows, including approvals and reporting that compares planned hours with recorded time.",
+      "Contributed to a live internal chat built with Livewire and Laravel Reverb, and to timesheet dashboards in Apache Superset.",
+    ],
   },
 ];
 
 export default function Projects() {
-  const container = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start start", "end end"],
-  });
-
-  useEffect(() => {
-    // Add specific styles for 1366x768 resolution
-    const style = document.createElement("style");
-    style.textContent = `
-      @media screen and (width: 1366px) and (height: 768px),
-             screen and (width: 1367px) and (height: 768px),
-             screen and (width: 1368px) and (height: 769px) {
-        .project-card {
-          scale: 0.85;
-          margin-top: -5vh;
-        }
-        .project-container {
-          height: 90vh;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-
-    // Resolution check function
-    const checkResolution = () => {
-      const isTargetResolution =
-        window.innerWidth >= 1360 &&
-        window.innerWidth <= 1370 &&
-        window.innerHeight >= 760 &&
-        window.innerHeight <= 775;
-
-      if (isTargetResolution) {
-        document.documentElement.style.setProperty("--project-scale", "0.85");
-        document.documentElement.style.setProperty("--project-margin", "-5vh");
-      } else {
-        document.documentElement.style.setProperty("--project-scale", "1");
-        document.documentElement.style.setProperty("--project-margin", "0");
-      }
-    };
-
-    checkResolution();
-    window.addEventListener("resize", checkResolution);
-
-    return () => {
-      document.head.removeChild(style);
-      window.removeEventListener("resize", checkResolution);
-    };
-  }, []);
-
   return (
-    <ReactLenis root>
-      <main className="bg-[#04081A]" ref={container}>
-        <section className="text-white w-full bg-[#04081A]">
-          {projects.map((project, i) => {
-            const targetScale = 1 - (projects.length - i) * 0.05;
-            return (
-              <Card
-                key={`p_${i}`}
-                i={i}
-                url={project.link}
-                title={project.title}
-                color={project.color}
-                description={project.description}
-                progress={scrollYProgress}
-                range={[i * 0.25, 1]}
-                targetScale={targetScale}
-              />
-            );
-          })}
-        </section>
-      </main>
-    </ReactLenis>
-  );
-}
+    <section className="relative bg-[#04081A] text-white py-12 md:py-16">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(50,50,70,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(50,50,70,0.12)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_40%,#000_60%,transparent_100%)] pointer-events-none" />
 
-function Card({
-  i,
-  title,
-  description,
-  url,
-  color,
-  progress,
-  range,
-  targetScale,
-}) {
-  const container = useRef(null);
-  const scale = useTransform(progress, range, [1, targetScale]);
-
-  return (
-    <div
-      ref={container}
-      className="min-h-[70vh] md:h-screen flex items-start md:items-center justify-center sticky top-0 project-container pt-10 md:pt-0"
-    >
-      <motion.div
-        style={{
-          scale,
-          top: `calc(-5vh + ${i * 25}px)`,
-          transform: `scale(var(--project-scale, 1))`,
-          marginTop: "var(--project-margin, 0)",
-        }}
-        className="relative md:-top-[25%] h-auto w-[90%] md:w-[85%] lg:w-[75%] xl:w-[65%] origin-top project-card"
-        whileHover={{
-          y: -8,
-          transition: { duration: 0.3 },
-        }}
-      >
-        {/* Modern split card design */}
-        <div className="w-full flex flex-col md:flex-row bg-zinc-900 rounded-2xl overflow-hidden shadow-xl">
-          {/* Image section - full width on mobile, 55% on desktop */}
-          <div className="w-full md:w-[55%] h-[250px] md:h-[400px] lg:h-[450px] relative overflow-hidden">
-            <motion.img
-              src={url}
-              alt={title}
-              className="w-full h-full object-cover object-top"
-              initial={{ scale: 1 }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.4 }}
-            />
-
-            {/* Colored overlay on hover */}
-            <motion.div
-              className="absolute inset-0"
-              style={{ backgroundColor: color, mixBlendMode: "overlay" }}
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 0.3 }}
-              transition={{ duration: 0.3 }}
-            />
-
-            {/* Project number */}
-            <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-black/50 backdrop-blur-md text-white px-3 py-1 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium">
-              Project {i + 1}
-            </div>
-          </div>
-
-          {/* Content section - full width on mobile, 45% on desktop */}
-          <div className="w-full md:w-[45%] p-6 md:p-8 lg:p-10 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-4 md:mb-6">
-                <div
-                  className="w-2 h-2 md:w-3 md:h-3 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-                <div className="h-[1px] w-12 md:w-20 bg-gray-600" />
-              </div>
-
-              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-2 md:mb-4">
-                {title}
-              </h2>
-              <p className="text-sm md:text-base text-gray-400 leading-relaxed line-clamp-3 md:line-clamp-none max-w-md">
-                {description}
-              </p>
-            </div>
-
-
-          </div>
+      <div className="relative container mx-auto px-4 md:px-6 max-w-6xl">
+        <div className="text-center mb-8 md:mb-10">
+          <h2 className="inline-block py-1 text-4xl leading-[1.2] md:text-5xl font-bold bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-transparent mb-4">
+            Projects
+          </h2>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            A closer look at products I have helped shape—from fleet operations and employee recognition to the tools teams rely on every day.
+          </p>
         </div>
-      </motion.div>
-    </div>
+
+        <div className="space-y-6">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/70 shadow-xl"
+            >
+              <div className="p-6 md:p-8 flex flex-col">
+                <h3 className="text-2xl md:text-3xl font-bold text-white">
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-teal-300 font-medium">
+                  {project.subtitle}
+                </p>
+
+                <p className="mt-3 max-w-4xl text-gray-300 leading-relaxed">
+                  {project.overview}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <h4 className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+                  Selected contributions
+                </h4>
+                <ul className="mt-3 space-y-3 text-sm md:text-base text-gray-300 leading-relaxed">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
-
-// Add PropTypes validation
-Card.propTypes = {
-  i: PropTypes.number.isRequired,
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  url: PropTypes.string.isRequired,
-  color: PropTypes.string.isRequired,
-  progress: PropTypes.object.isRequired,
-  range: PropTypes.array.isRequired,
-  targetScale: PropTypes.number.isRequired,
-};

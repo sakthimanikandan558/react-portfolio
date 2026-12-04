@@ -15,14 +15,14 @@ const EducationSection = () => {
 
   const educationData = [
     {
-      degree: "B.E Computer Science Engineering",
-      school: "P.S.R Engineering College",
+      degree: "B.E. Computer Science and Engineering",
+      school: "P.S.R. Engineering College, Sivakasi",
       mascot: "🎓",
-      year: "2020 - 2024",
-      achievements: ["CGPA: 8.4", "Computer Science Engineering"],
-      skills: ["Full-Stack Development", "Data Structures", "Algorithms", "Database Systems"],
+      year: "2020 — 2024",
+      achievements: ["CGPA: 8.4/10", "Computer Science and Engineering"],
+      skills: ["Software Development", "Web Technologies", "Databases", "Problem Solving"],
       description:
-        "Focused on computer science fundamentals with emphasis on software development, web technologies, and problem-solving methodologies. Built strong foundation in programming and software engineering.",
+        "Studied the fundamentals behind modern software systems, from programming and data to the engineering practices used to build useful applications.",
     },
     {
       degree: "Higher Secondary Certificate (HSC)",
@@ -69,7 +69,7 @@ const EducationSection = () => {
   };
 
   return (
-    <section className="min-h-screen relative overflow-hidden py-20 md:py-40 bg-[#04081A]">
+    <section className="relative overflow-hidden py-12 md:py-16 bg-[#04081A]">
       {/* Grid Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-grid-white/[0.05] bg-[length:50px_50px]" />
@@ -82,13 +82,13 @@ const EducationSection = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-transparent mb-6">
+          <h2 className="inline-block py-1 text-4xl leading-[1.2] md:text-5xl font-bold bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-transparent mb-6">
             Educational Journey
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            From Sivakasi, Tamil Nadu - Building a strong foundation in computer science and engineering
+            My academic path in Sivakasi gave me the grounding to keep learning, solve problems, and grow into a software developer.
           </p>
         </motion.div>
 
@@ -102,14 +102,14 @@ const EducationSection = () => {
             <motion.div
               key={index}
               variants={cardVariants}
-              className={`relative border rounded-xl p-8 transition-all duration-300 bg-gray-900/50 backdrop-blur-sm ${hoveredIndex === index
+              className={`relative border rounded-xl p-6 transition-all duration-300 bg-gray-900/50 backdrop-blur-sm ${hoveredIndex === index
                 ? "border-teal-500 scale-[1.02]"
                 : "border-blue-400/20"
                 }`}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <span className="text-3xl">{edu.mascot}</span>

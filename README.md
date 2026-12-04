@@ -18,25 +18,26 @@ Welcome to my **portfolio website**! This site showcases my skills, experience, 
 ## About Me
 
 **Sakthi Manikandan A**  
-Full-Stack Developer | React & Laravel Specialist  
+Laravel-focused Full Stack Developer  
 📍 Sivakasi, Tamil Nadu, India  
 📧 sakthimanikandan42@gmail.com  
 📱 +91 9025712828  
-🔗 [LinkedIn](https://www.linkedin.com/in/sakthi-manikandan) | [GitHub](https://github.com/sakthimanikandan558)
+🔗 [LinkedIn](https://www.linkedin.com/in/sakthi-manikandan) | [GitHub](https://github.com/sakthimanikandan558) | [Portfolio](https://sakthi-manikandan.vercel.app/)
 
 ### Professional Summary
 
-Dedicated Software Developer specializing in Full-Stack Development, with expertise in React.js, Laravel, HTML, CSS, Tailwind CSS, and PostgreSQL. A Computer Science Engineering graduate with a strong foundation in web development and software engineering, I am passionate about building scalable and efficient applications.
+Laravel-focused Full Stack Developer with 2.5+ years of professional experience developing web applications across fleet management, employee engagement, and enterprise operations. Strong expertise in PHP, Laravel, Filament, RESTful API development, business workflow automation, and third-party integrations, complemented by frontend experience with React.js, JavaScript, Redux, and Tailwind CSS.
 
 ---
 
 ## 💻 Technologies Used
 
-- **Frontend:** React.js, React Native, Redux, Tailwind CSS, Framer Motion
-- **Backend:** Laravel, PHP, RESTful APIs, Eloquent ORM
-- **Database:** PostgreSQL, Redis
-- **Tools:** N8N, Superset, Filament, Livewire, Postman, DBeaver, Git, Bitbucket
-- **Deployment:** Vite, Vercel
+- **Backend:** PHP, Laravel, RESTful APIs, Eloquent ORM, Filament
+- **Frontend:** React.js, JavaScript, Redux, Livewire, HTML5, CSS3, Tailwind CSS
+- **Database & Caching:** PostgreSQL, Redis
+- **Integrations:** Google Maps API, Razorpay, Tally, Parivahan, e-Invoicing, Email and SMS
+- **Tools:** Git, Bitbucket, Postman, DBeaver, Apache Superset, VS Code, Cursor, Linux, Teleport
+- **Site:** React, Vite, Vercel
 
 ---
 
@@ -89,20 +90,20 @@ portfolio/
 
 ## Key Projects
 
+### 🚗 Amaze
+
+Fleet management ERP and mobile applications  
+**Tech Stack:** Laravel, Filament, React, PostgreSQL, Redis
+
 ### 🎯 Kalyan CLAP
 
-Social media web application for recognizing employee contributions  
-**Tech Stack:** React.js, Laravel, PostgreSQL, Redux, Formik, Laravel Passport
-
-### 🚗 Amaze ERP
-
-Comprehensive travel management system with booking and tracking  
-**Tech Stack:** Laravel, Filament, N8N, Superset, Google Maps API
+Employee appreciation platform  
+**Tech Stack:** React, Laravel, Filament, PostgreSQL
 
 ### 💼 Camino
 
-Internal management system for timesheets and leave requests  
-**Tech Stack:** Laravel, Filament, Livewire, Superset, Laravel Reverb
+Internal management platform for timesheets, leave, and chat  
+**Tech Stack:** Laravel, Filament, Livewire, Superset
 
 ---
 
@@ -213,5 +214,5 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 <div align="center">
 Made with ❤️ by Sakthi Manikandan A
 <br/>
-Full-Stack Developer | React & Laravel Specialist
+Laravel-focused Full Stack Developer
 </div>

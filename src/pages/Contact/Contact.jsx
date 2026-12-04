@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Send, Phone, MapPin, Mail } from "lucide-react";
+import { useState } from "react";
+import { LoaderCircle, Send, Phone, MapPin, Mail } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 export default function Contact() {
@@ -12,6 +12,7 @@ export default function Contact() {
 
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateForm = () => {
     let tempErrors = {};
@@ -47,21 +48,25 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isSubmitting) {
+      return;
+    }
+
     if (!validateForm()) {
       setStatus("Please fill in all required fields correctly.");
       return;
     }
 
-    // Create a new FormData object to send to Web3Forms API
-    const form = new FormData();
-    form.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY); // Web3Forms access key from .env
-    form.append("name", formData.name);
-    form.append("email", formData.email);
-    form.append("subject", formData.subject || "New Contact Form Submission");
-    form.append("message", formData.message);
-
+    setIsSubmitting(true);
+    setStatus(null);
     try {
-      // Send form data to Web3Forms API
+      const form = new FormData();
+      form.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+      form.append("name", formData.name);
+      form.append("email", formData.email);
+      form.append("subject", formData.subject);
+      form.append("message", formData.message);
+
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: form,
@@ -84,25 +89,26 @@ export default function Contact() {
     } catch (error) {
       setStatus("An error occurred. Please try again.");
       console.error("Error:", error);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <main
-      className="pt-0 md:pt-20 lg:pt-[0rem] bg-[#04081A]
- text-white min-h-screen"
+      className="bg-[#04081A] text-white"
     >
-      <section className="hero min-h-screen flex items-center relative px-4 sm:px-6 lg:px-8">
+      <section className="relative px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Contact Info */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               <div>
                 <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                   Get in Touch
                 </h2>
                 <p className="text-gray-300 text-lg">
-                  Have a question or want to work together? Drop us a message!
+                  Have a project in mind or a question about my work? I’d be glad to hear from you.
                 </p>
               </div>
 
@@ -248,10 +254,16 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 px-6 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:opacity-90 transition-opacity"
+                  disabled={isSubmitting}
+                  aria-busy={isSubmitting}
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 px-6 rounded-lg font-semibold flex items-center justify-center space-x-2 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <span>Send Message</span>
-                  <Send className="w-4 h-4" />
+                  <span>{isSubmitting ? "Sending message..." : "Send Message"}</span>
+                  {isSubmitting ? (
+                    <LoaderCircle className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                  )}
                 </button>
               </form>
 

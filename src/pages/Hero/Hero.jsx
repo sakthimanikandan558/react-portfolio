@@ -42,21 +42,21 @@ const GridBackground = () => {
 
 export default function Hero() {
   const words = [
-    "Full-Stack Developer",
-    "React & React Native Developer",
-    "Laravel & PHP Expert",
-    "Building Scalable Applications",
+    "Full Stack Developer",
+    "Laravel & PHP Developer",
+    "React.js Developer",
+    "Building Reliable Software",
   ];
 
   const [code] = useState(`
 const profile = {
     name: 'Sakthi Manikandan A',
-    title: 'Full-Stack Developer | React & Laravel Specialist',
+    title: 'Full Stack Developer',
     location: 'Sivakasi, Tamil Nadu, India',
     skills: [
-        'React.js', 'React Native', 'Laravel', 'PHP',
-        'Redux', 'PostgreSQL', 'Tailwind CSS', 'Filament',
-        'RESTful APIs', 'N8N', 'Superset', 'Git'
+        'PHP', 'Laravel', 'Filament', 'React.js',
+        'JavaScript', 'Redux', 'PostgreSQL', 'Redis',
+        'RESTful APIs', 'Tailwind CSS', 'Livewire', 'Git'
     ],
     education: 'B.E Computer Science Engineering',
     cgpa: 8.4,
@@ -76,71 +76,13 @@ const profile = {
 
   useEffect(() => {
     Prism.highlightAll();
-
-    // Add CSS animation for grid and dots
-    const style = document.createElement("style");
-    style.textContent = `
-      @keyframes gridPulse {
-        0%, 100% { opacity: 0.1; }
-        50% { opacity: 0.3; }
-      }
-      
-      @keyframes dotPulse {
-        0%, 100% { opacity: 0.2; transform: scale(0.8); }
-        50% { opacity: 0.5; transform: scale(1.2); }
-      }
-      
-      /* Media query for 1366x768 resolution */
-      @media screen and (width: 1366px) and (height: 768px), 
-             screen and (width: 1367px) and (height: 768px),
-             screen and (width: 1368px) and (height: 769px) {
-        .hero {
-          padding-top: 12rem !important;
-        }
-        .hero .container {
-          padding-top: 10rem !important;
-          margin-top: 5rem !important;
-        }
-        .hero-section-padding {
-          padding-top: 12rem !important;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-
-    // Apply extra padding for 1366x768 resolution
-    const checkResolution = () => {
-      const isTargetResolution =
-        window.innerWidth >= 1360 &&
-        window.innerWidth <= 1370 &&
-        window.innerHeight >= 760 &&
-        window.innerHeight <= 775;
-
-      if (isTargetResolution) {
-        document.documentElement.style.setProperty(
-          "--hero-padding-top",
-          "12rem"
-        );
-      } else {
-        document.documentElement.style.setProperty("--hero-padding-top", "0");
-      }
-    };
-
-    checkResolution();
-    window.addEventListener("resize", checkResolution);
-
-    return () => {
-      document.head.removeChild(style);
-      window.removeEventListener("resize", checkResolution);
-    };
   }, [code]);
 
   return (
     <>
       <main className="bg-[#020617] text-white min-h-screen">
         <section
-          className="hero min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8 py-10 md:py-16 lg:py-0 hero-section-padding"
-          style={{ paddingTop: "var(--hero-padding-top, 0)" }}
+          className="hero relative flex min-h-screen items-center justify-center px-4 pt-24 pb-20 sm:px-6 md:pt-28 lg:px-8 lg:py-8"
         >
           <div className="absolute inset-0"></div>
 
@@ -159,16 +101,7 @@ const profile = {
 
           {/* Main content container */}
           <div
-            className="container mx-auto flex flex-col lg:flex-row items-center justify-between relative z-10 py-8 md:py-10 lg:py-12 md:pt-28 xl:pt-28"
-            style={{
-              paddingTop:
-                window.innerWidth >= 1360 &&
-                  window.innerWidth <= 1370 &&
-                  window.innerHeight >= 760 &&
-                  window.innerHeight <= 775
-                  ? "12rem"
-                  : "",
-            }}
+            className="container relative z-10 mx-auto flex flex-col items-center justify-between py-6 lg:flex-row lg:py-0"
           >
             {/* Left column - Text content */}
             <div className="w-full lg:w-1/2 mb-12 lg:mb-0 animate__animated animate__fadeInLeft relative">
@@ -213,7 +146,7 @@ const profile = {
               {/* Description */}
               <div className="relative mb-8 sm:mb-12 max-w-xl">
                 <p className="text-base sm:text-xl text-gray-300/90 leading-relaxed">
-                  Full-Stack Developer specializing in React, React Native, and Laravel 🚀 | Building scalable applications with modern technologies 💻✨
+                  I turn complex business workflows into clear, reliable web experiences. Over the past 2.5+ years, I&apos;ve worked across fleet platforms, employee engagement, and internal business tools.
                 </p>
               </div>
 
@@ -269,7 +202,7 @@ const profile = {
             </div>
 
             {/* Right column - Code window */}
-            <div className="w-full lg:w-1/2 animate__animated animate__fadeInDown animate__delay-0.1s">
+            <div className="w-full lg:w-1/2 animate__animated animate__fadeInDown animate__delay-0.1s lg:translate-y-12">
               <div className="gradient-border">
                 <div className="code-window bg-[#091121]">
                   <div className="window-header">
@@ -288,16 +221,15 @@ const profile = {
               </div>
             </div>
           </div>
+          <a
+            href="#about"
+            aria-label="Scroll to the about section"
+            className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center p-2 sm:bottom-6 lg:bottom-4"
+          >
+            <i className="fas fa-chevron-down animate-bounce text-lg text-blue-400" aria-hidden="true"></i>
+          </a>
         </section>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center gap-2">
-          <span className="text-gray-400 text-sm flex items-center gap-2">
-            <i className="fas fa-mouse text-blue-400"></i>
-            About me
-          </span>
-          <i className="fas fa-chevron-down text-blue-400 text-xl"></i>
-        </div>
         <PortfolioPage />
       </main>
     </>
