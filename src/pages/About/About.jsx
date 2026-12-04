@@ -3,12 +3,12 @@ import HeroImg from "@/assets/images/hero.jpg";
 export default function About() {
   return (
     <>
-      <section id="about" className="py-8 md:py-32  text-white bg-[#04081A]">
-        <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16">
+      <section id="about" className="py-8 md:py-16 text-white bg-[#04081A]">
+        <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-10">
           <h2 className="relative z-10 max-w-xl text-4xl font-medium lg:text-5xl text-white">
-            Full-Stack Developer, Problem Solver, Tech Enthusiast
+            I build practical software for complex, real-world work.
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 md:gap-12 lg:gap-24">
+          <div className="grid gap-6 sm:grid-cols-2 md:gap-12 lg:gap-16">
             <div className="relative mb-6 sm:mb-0">
               <div className="bg-linear-to-b aspect-76/59 relative rounded-2xl p-px from-zinc-300 to-transparent">
                 <img
@@ -23,32 +23,36 @@ export default function About() {
 
             <div className="relative space-y-4">
               <p className="text-white">
-                Hello! I'm Sakthi Manikandan A, a dedicated Full-Stack Developer
-                specializing in{" "}
-                <span className="font-bold text-white">
-                  React.js, React Native, Laravel, and PostgreSQL
-                </span>
-                . I'm passionate about building scalable and efficient applications
-                that solve real-world problems.
+                I&apos;m Sakthi Manikandan A, a full-stack developer with more than
+                2.5 years of experience turning business needs into dependable web
+                products. My work spans fleet operations, employee recognition, and
+                the internal systems that keep teams moving.
               </p>
               <p className="text-white">
-                Currently working as a Software Developer at{" "}
+                I do most of my backend work with{" "}
+                <span className="font-bold text-white">
+                  PHP, Laravel, Filament, and REST APIs
+                </span>
+                . On the frontend, I build with React, JavaScript, Redux, and
+                Tailwind CSS. PostgreSQL and Redis help me support applications
+                that are both maintainable and responsive.
+              </p>
+              <p className="text-white">
+                I currently work as a Software Developer at{" "}
                 <span className="font-bold text-white">
                   Pranion Technology Ventures Private Limited
                 </span>
-                , I've contributed to major projects including Kalyan CLAP, Amaze ERP,
-                and Camino - building everything from social media platforms to travel
-                management systems and internal tools.
+                , where I contribute across Amaze, Kalyan CLAP, and Camino—from
+                fleet and ERP workflows to recognition features and team operations.
               </p>
 
               <div className="pt-6">
                 <blockquote className="border-l-4 border-blue-500 pl-4">
                   <p className="text-white">
-                    I'm a Computer Science Engineering graduate from P.S.R Engineering College
-                    with a CGPA of 8.4. My expertise spans across frontend development with
-                    React and React Native, backend development with Laravel and PHP, and
-                    working with modern tools like N8N, Superset, and Filament. I'm eager to
-                    contribute my skills to create meaningful value and drive innovation.
+                    My Computer Science and Engineering degree from P.S.R.
+                    Engineering College gave me a strong foundation for the work I
+                    enjoy most: simplifying processes, connecting services, and
+                    building useful experiences for people.
                   </p>
 
                   <div className="mt-6 space-y-3">

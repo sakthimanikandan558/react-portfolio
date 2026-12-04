@@ -6,36 +6,30 @@ const slugs = [
   "php",
   "laravel",
   "postgresql",
+  "redis",
   "html5",
   "css3",
   "tailwindcss",
   "redux",
+  "filament",
+  "livewire",
   "git",
   "github",
   "bitbucket",
   "visualstudiocode",
   "postman",
-  "figma",
-  "filament",
-  "livewire",
-  "axios",
-  "formik",
-  "googlemaps",
-  "n8n",
-  "apache",
-  "nginx",
-  "linux",
   "ubuntu",
-  "docker",
-  "redis",
   "vite",
   "npm",
   "nodedotjs",
+  "linux",
+  "googlemaps",
+  "razorpay",
 ];
 
 function IconCloudDemo() {
   return (
-    <div className="relative flex size-full max-w-lg items-center justify-center overflow-hidden rounded-lg  px-20 pb-20 pt-8 bg-transparent">
+    <div className="relative flex size-full max-w-lg items-center justify-center overflow-hidden rounded-lg px-8 py-3 bg-transparent">
       <IconCloud iconSlugs={slugs} />
     </div>
   );

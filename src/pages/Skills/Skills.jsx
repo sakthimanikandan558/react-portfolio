@@ -2,29 +2,45 @@ import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import IconCloudDemo from "@/components/globe";
-import { Code2, Database, Layout, Cpu, Server, Workflow } from "lucide-react";
+import {
+  Code2,
+  Database,
+  Layout,
+  Server,
+  Plug,
+  Wrench,
+  Mail,
+  Shield,
+  Clock,
+  ListOrdered,
+  MonitorSmartphone,
+  FileText,
+  Car,
+  Calculator,
+} from "lucide-react";
 import {
   FaReact,
   FaLaravel,
   FaPhp,
   FaGitAlt,
-  FaFigma,
+  FaHtml5,
+  FaCss3Alt,
+  FaLinux,
 } from "react-icons/fa";
 import {
   SiTailwindcss,
   SiPostgresql,
   SiRedux,
   SiPostman,
-  SiGit,
-  SiFilament,
+  SiJavascript,
+  SiRedis,
+  SiBitbucket,
   SiLivewire,
-  SiDocker,
-  SiTypescript,
-  SiGraphql,
-  SiLinux,
+  SiGooglemaps,
+  SiRazorpay,
 } from "react-icons/si";
-import { TbBrandVscode, TbBrandReactNative } from "react-icons/tb";
-import { BsFileEarmarkCode } from "react-icons/bs";
+import { TbBrandVscode } from "react-icons/tb";
+import { VscServerProcess } from "react-icons/vsc";
 
 const SkillCard = ({ icon: Icon, title, skills, color }) => (
   <Card className="group relative overflow-hidden bg-gray-900/80 border-gray-700 hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/20">
@@ -61,57 +77,18 @@ const SkillCard = ({ icon: Icon, title, skills, color }) => (
 const SkillsSection = () => {
   const skillCategories = [
     {
-      icon: Code2,
-      title: "Frontend Development",
-      color: "text-blue-400",
-      skills: [
-        { name: "React.js", icon: <FaReact className="w-4 h-4 text-[#61DAFB]" /> },
-        {
-          name: "React Native",
-          icon: <TbBrandReactNative className="w-4 h-4 text-[#61DAFB]" />,
-        },
-        {
-          name: "Redux",
-          icon: <SiRedux className="w-4 h-4 text-[#764ABC]" />,
-        },
-        {
-          name: "TypeScript",
-          icon: <SiTypescript className="w-4 h-4 text-[#3178C6]" />,
-        },
-        {
-          name: "Tailwind CSS",
-          icon: <SiTailwindcss className="w-4 h-4 text-[#38B2AC]" />,
-        },
-        {
-          name: "HTML5",
-          icon: <BsFileEarmarkCode className="w-4 h-4 text-[#E34F26]" />,
-        },
-        {
-          name: "CSS",
-          icon: <BsFileEarmarkCode className="w-4 h-4 text-[#1572B6]" />,
-        },
-      ],
-    },
-    {
       icon: Server,
-      title: "Backend Development",
+      title: "Backend",
       color: "text-red-400",
       skills: [
+        { name: "PHP", icon: <FaPhp className="w-4 h-4 text-[#777BB4]" /> },
         {
           name: "Laravel",
           icon: <FaLaravel className="w-4 h-4 text-[#FF2D20]" />,
         },
         {
-          name: "PHP",
-          icon: <FaPhp className="w-4 h-4 text-[#777BB4]" />,
-        },
-        {
           name: "RESTful APIs",
           icon: <Server className="w-4 h-4 text-[#00D9FF]" />,
-        },
-        {
-          name: "GraphQL",
-          icon: <SiGraphql className="w-4 h-4 text-[#E10098]" />,
         },
         {
           name: "Eloquent ORM",
@@ -119,17 +96,45 @@ const SkillsSection = () => {
         },
         {
           name: "Filament",
-          icon: <SiFilament className="w-4 h-4 text-[#FDAE4B]" />,
+          icon: <Layout className="w-4 h-4 text-[#FDAE4B]" />,
+        },
+      ],
+    },
+    {
+      icon: Code2,
+      title: "Frontend",
+      color: "text-blue-400",
+      skills: [
+        { name: "React.js", icon: <FaReact className="w-4 h-4 text-[#61DAFB]" /> },
+        {
+          name: "JavaScript",
+          icon: <SiJavascript className="w-4 h-4 text-[#F7DF1E]" />,
+        },
+        {
+          name: "Redux",
+          icon: <SiRedux className="w-4 h-4 text-[#764ABC]" />,
         },
         {
           name: "Livewire",
           icon: <SiLivewire className="w-4 h-4 text-[#FB70A9]" />,
         },
+        {
+          name: "HTML5",
+          icon: <FaHtml5 className="w-4 h-4 text-[#E34F26]" />,
+        },
+        {
+          name: "CSS3",
+          icon: <FaCss3Alt className="w-4 h-4 text-[#1572B6]" />,
+        },
+        {
+          name: "Tailwind CSS",
+          icon: <SiTailwindcss className="w-4 h-4 text-[#38B2AC]" />,
+        },
       ],
     },
     {
       icon: Database,
-      title: "Database",
+      title: "Database & Caching",
       color: "text-green-400",
       skills: [
         {
@@ -138,26 +143,50 @@ const SkillsSection = () => {
         },
         {
           name: "Redis",
-          icon: <Database className="w-4 h-4 text-[#DC382D]" />,
-        },
-        {
-          name: "Database Design",
-          icon: <Database className="w-4 h-4 text-[#38B2AC]" />,
+          icon: <SiRedis className="w-4 h-4 text-[#DC382D]" />,
         },
       ],
     },
     {
-      icon: Workflow,
-      title: "Tools & Automation",
-      color: "text-purple-400",
+      icon: Plug,
+      title: "Integrations",
+      color: "text-cyan-400",
       skills: [
         {
-          name: "N8N",
-          icon: <Workflow className="w-4 h-4 text-[#EA4B71]" />,
+          name: "Google Maps API",
+          icon: <SiGooglemaps className="w-4 h-4 text-[#4285F4]" />,
         },
         {
-          name: "Superset",
-          icon: <Layout className="w-4 h-4 text-[#20A6C9]" />,
+          name: "Razorpay",
+          icon: <SiRazorpay className="w-4 h-4 text-[#0C2451]" />,
+        },
+        {
+          name: "Tally",
+          icon: <Calculator className="w-4 h-4 text-[#38B2AC]" />,
+        },
+        {
+          name: "Parivahan",
+          icon: <Car className="w-4 h-4 text-[#60A5FA]" />,
+        },
+        {
+          name: "e-Invoicing",
+          icon: <FileText className="w-4 h-4 text-[#F59E0B]" />,
+        },
+        {
+          name: "Email and SMS",
+          icon: <Mail className="w-4 h-4 text-[#A78BFA]" />,
+        },
+      ],
+    },
+    {
+      icon: Wrench,
+      title: "Tools & Platforms",
+      color: "text-purple-400",
+      skills: [
+        { name: "Git", icon: <FaGitAlt className="w-4 h-4 text-[#F05032]" /> },
+        {
+          name: "Bitbucket",
+          icon: <SiBitbucket className="w-4 h-4 text-[#2684FF]" />,
         },
         {
           name: "Postman",
@@ -167,67 +196,71 @@ const SkillsSection = () => {
           name: "DBeaver",
           icon: <Database className="w-4 h-4 text-[#382923]" />,
         },
-      ],
-    },
-    {
-      icon: Cpu,
-      title: "Development Tools",
-      color: "text-pink-400",
-      skills: [
+        {
+          name: "Apache Superset",
+          icon: <Layout className="w-4 h-4 text-[#20A6C9]" />,
+        },
         {
           name: "VS Code",
           icon: <TbBrandVscode className="w-4 h-4 text-[#007ACC]" />,
         },
         {
-          name: "Git",
-          icon: <FaGitAlt className="w-4 h-4 text-[#F05032]" />,
-        },
-        {
-          name: "Bitbucket",
-          icon: <SiGit className="w-4 h-4 text-[#0052CC]" />,
-        },
-        {
-          name: "Docker",
-          icon: <SiDocker className="w-4 h-4 text-[#2496ED]" />,
+          name: "Cursor",
+          icon: <Code2 className="w-4 h-4 text-[#A78BFA]" />,
         },
         {
           name: "Linux",
-          icon: <SiLinux className="w-4 h-4 text-[#FCC624]" />,
+          icon: <FaLinux className="w-4 h-4 text-[#FCC624]" />,
+        },
+        {
+          name: "Teleport",
+          icon: <VscServerProcess className="w-4 h-4 text-[#5B4BFF]" />,
         },
       ],
     },
     {
-      icon: Layout,
-      title: "Additional Skills",
+      icon: Shield,
+      title: "Additional",
       color: "text-yellow-400",
       skills: [
         {
-          name: "Framer Motion",
-          icon: <Code2 className="w-4 h-4 text-[#FF4081]" />,
-        },
-        {
-          name: "API Integrations",
-          icon: <Server className="w-4 h-4 text-[#00D9FF]" />,
-        },
-        {
-          name: "Spatie Permissions",
+          name: "Laravel Reverb",
           icon: <Server className="w-4 h-4 text-[#FF2D20]" />,
         },
         {
-          name: "WebSocket (Reverb)",
-          icon: <Workflow className="w-4 h-4 text-[#00C853]" />,
+          name: "Queues",
+          icon: <ListOrdered className="w-4 h-4 text-[#38B2AC]" />,
+        },
+        {
+          name: "Scheduled Tasks",
+          icon: <Clock className="w-4 h-4 text-[#60A5FA]" />,
+        },
+        {
+          name: "Role-Based Access Control",
+          icon: <Shield className="w-4 h-4 text-[#F59E0B]" />,
+        },
+        {
+          name: "Responsive Web Design",
+          icon: <MonitorSmartphone className="w-4 h-4 text-[#A78BFA]" />,
         },
       ],
     },
   ];
 
   return (
-    <main className="pt-0 text-white min-h-screen bg-[#04081A] relative">
-      {/* Grid Background */}
+    <main className="pt-0 text-white bg-[#04081A] relative">
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
 
-      <section className="container mx-auto px-4 md:py-11 py-0 relative z-10">
-        <div className="flex justify-center items-center ">
+      <section className="container mx-auto px-4 py-10 md:py-12 relative z-10">
+        <div className="text-center mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-transparent mb-3">
+            Tools I Work With
+          </h2>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            A practical toolkit for building end-to-end products, connecting services, and keeping everyday workflows dependable.
+          </p>
+        </div>
+        <div className="flex justify-center items-center">
           <IconCloudDemo />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -242,7 +275,7 @@ const SkillsSection = () => {
           ))}
         </div>
       </section>
-      <style jsx>{`
+      <style>{`
         @keyframes shimmer {
           0% {
             transform: translateX(-100%);

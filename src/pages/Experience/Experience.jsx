@@ -4,8 +4,9 @@ import { Code2 } from "lucide-react";
 const ExperienceCard = ({
   title,
   company,
+  location,
   period,
-  description,
+  highlights,
   icon: Icon,
 }) => (
   <div className="group relative overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
@@ -15,7 +16,7 @@ const ExperienceCard = ({
     {/* Animated gradient border */}
     <div className="absolute -inset-[2px] bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 rounded-lg opacity-0 group-hover:opacity-100 animate-gradient-xy transition-all duration-500" />
 
-    <div className="relative bg-gray-900/90 rounded-lg p-8 h-full border border-gray-800/50 shadow-xl backdrop-blur-xl">
+    <div className="relative bg-gray-900/90 rounded-lg p-6 md:p-8 h-full border border-gray-800/50 shadow-xl backdrop-blur-xl">
       {/* Floating icon with pulse effect */}
       <div className="relative mb-6">
         <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 opacity-25 rounded-full blur-xl group-hover:opacity-75 animate-pulse transition-all duration-500" />
@@ -27,15 +28,22 @@ const ExperienceCard = ({
         <h3 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
           {title}
         </h3>
-        <div className="flex justify-between items-center text-gray-300">
-          <span className="font-semibold text-blue-400">{company}</span>
-          <span className="text-sm font-mono bg-blue-500/10 px-3 py-1 rounded-full">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 text-gray-300">
+          <div>
+            <span className="font-semibold text-blue-400">{company}</span>
+            <span className="block text-sm text-gray-400">{location}</span>
+          </div>
+          <span className="text-sm font-mono bg-blue-500/10 px-3 py-1 rounded-full w-fit">
             {period}
           </span>
         </div>
-        <p className="text-gray-300 border-l-4 border-blue-500/50 pl-4 mt-4 leading-relaxed">
-          {description}
-        </p>
+        <ul className="mt-4 space-y-3 text-gray-300 leading-relaxed">
+          {highlights.map((item) => (
+            <li key={item} className="border-l-4 border-blue-500/50 pl-4">
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Decorative elements */}
@@ -57,15 +65,20 @@ const ExperienceSection = () => {
       icon: Code2,
       title: "Software Developer",
       company: "Pranion Technology Ventures Private Limited",
-      period: "April 2024 - Present",
-      description:
-        "Working as a Full-Stack Developer, specializing in building enterprise-grade web applications and ERP systems. Led development of responsive, mobile-first UI components using React.js and TypeScript, ensuring seamless user experiences across all devices. Architected and integrated RESTful APIs and third-party services including payment gateways, SMS notifications, and mapping solutions. Developed comprehensive admin panels with Filament and Laravel, implementing role-based access control and real-time data synchronization using WebSockets (Laravel Reverb). Automated complex business workflows with N8N, reducing manual processes by 60%. Leveraged PostgreSQL for robust database design and Redis for caching strategies, significantly improving application performance and scalability.",
+      location: "Chennai, India",
+      period: "Apr 2024 — Present",
+      highlights: [
+        "Build and maintain business applications with PHP, Laravel, Filament, React, and PostgreSQL, adapting the stack to the needs of each product.",
+        "Design API endpoints and domain workflows that connect web interfaces, mobile apps, and ERP operations.",
+        "Reduce repetitive work with automated processes and clear access rules; use Redis, queues, and scheduled jobs to keep routine tasks efficient.",
+        "Create interactive React and Livewire features, add live updates with Laravel Reverb, and help teams test and release through UAT and Teleport.",
+      ],
     },
   ];
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-b relative overflow-hidden md:pt-32 pt-10 md:pb-20 pb-10">
+      <div className="bg-gradient-to-b relative overflow-hidden py-12 md:py-16">
         {/* Animated gradient background */}
         <div className="absolute inset-0 bg-[#04081A]" />
 
@@ -88,9 +101,9 @@ const ExperienceSection = () => {
         </div>
 
         {/* Content container */}
-        <div className="relative container mx-auto px-6 mt-10">
+        <div className="relative container mx-auto px-6">
           {/* Section header with enhanced effects */}
-          <div className="flex flex-col items-center space-y-8 mb-20">
+          <div className="flex flex-col items-center space-y-4 mb-10 md:mb-12">
             <div className="relative">
               <h2 className="text-5xl md:text-7xl font-black text-transparent bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-center">
                 Professional Journey
@@ -98,7 +111,7 @@ const ExperienceSection = () => {
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-3xl rounded-full" />
             </div>
             <p className="text-lg md:text-xl text-gray-400 font-medium tracking-wide text-center max-w-2xl">
-              "Building innovative solutions with modern technologies"
+              I turn operational challenges into thoughtful, dependable software.
             </p>
           </div>
 
